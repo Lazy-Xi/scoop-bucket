@@ -1,0 +1,46 @@
+# LazyXi Scoop Bucket
+
+[简体中文](README.md) · **English**
+
+[![Update manifests](https://github.com/Lazy-Xi/scoop-bucket/actions/workflows/update.yml/badge.svg?branch=main)](https://github.com/Lazy-Xi/scoop-bucket/actions/workflows/update.yml)
+[![Scoop](https://img.shields.io/badge/Scoop-lazyxi-16825D)](https://scoop.sh/)
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)
+[![License](https://img.shields.io/badge/License-Unlicense-64748B)](LICENSE)
+
+LazyXi’s personal [Scoop](https://scoop.sh/) bucket for Windows x64 tools and apps.
+
+GitHub Actions checks for new releases **every hour at :00 and :30** (48 scheduled checks per day).
+
+## Quick start
+
+Add the bucket once, then install a package by name. This example installs `picotool`.
+
+```powershell
+scoop bucket add lazyxi https://github.com/Lazy-Xi/scoop-bucket
+scoop install lazyxi/picotool
+```
+
+Refresh the local bucket and check for available updates.
+
+```powershell
+scoop update
+scoop status
+```
+
+## Available packages
+
+Select a name to view its manifest. Each SHA-256 digest identifies the upstream Windows x64 download.
+
+<!-- packages:start -->
+| Name | Version | Hash (SHA-256) |
+| --- | --- | --- |
+| [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
+| [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
+| [`esp-generate`](bucket/esp-generate.json) | `2.0.0` | `be622038e461646ff3d7aa8bcb6d8bd91f7a86c79a2d32e328f37f52aecc769d` |
+| [`espflash`](bucket/espflash.json) | `4.7.0` | `2b10333e4f4f1a26024259b0cc1942ba17f27b3c530621c6111f4c10ac70213e` |
+| [`espup`](bucket/espup.json) | `0.19.0` | `b6ffcdd229181417ac40fede4eb7cb4f1f1fb2df327d25720fa1b4942390d038` |
+| [`hivecast`](bucket/hivecast.json) | `2.0.1` | `c8320953cc32d09e4c2bc5bfdf4a404a91ab9ed2780c4b2dafd794f6fe471954` |
+| [`picotool`](bucket/picotool.json) | `2.3.1-0` | `68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b` |
+<!-- packages:end -->
+
+The [repository license](LICENSE) covers the manifests and scripts. Each application retains its own license.

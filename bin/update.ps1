@@ -68,3 +68,20 @@ foreach ($name in $apps.Keys) {
         if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
     }
 }
+
+# Refresh both package tables from the same manifests.
+$rows = foreach ($item in Get-ChildItem bucket/*.json | Sort-Object Name) {
+    $pkg = Get-Content $item.FullName -Raw | ConvertFrom-Json
+    $sha = $pkg.architecture.'64bit'.hash
+    if ($sha -notmatch '^[0-9a-f]{64}$') { throw "Invalid SHA-256 for $item" }
+    '| [`{0}`](bucket/{0}.json) | `{1}` | `{2}` |' -f $item.BaseName, $pkg.version, $sha
+}
+foreach ($doc in 'README.md','README.en.md') {
+    $header = if ($doc -eq 'README.md') { '| 名称 | 版本 | 哈希（SHA-256） |' } else { '| Name | Version | Hash (SHA-256) |' }
+    $content = Get-Content $doc -Raw
+    $pattern = '(?s)<!-- packages:start -->.*?<!-- packages:end -->'
+    if ([regex]::Matches($content, $pattern).Count -ne 1) { throw "Check table markers in $doc" }
+    $table = @('<!-- packages:start -->', $header, '| --- | --- | --- |') + $rows + '<!-- packages:end -->'
+    $updated = $content -replace $pattern, ($table -join [Environment]::NewLine)
+    if ($content -cne $updated) { Set-Content $doc $updated -NoNewline -Encoding utf8NoBOM }
+}

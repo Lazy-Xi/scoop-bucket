@@ -1,22 +1,46 @@
 # LazyXi Scoop Bucket
 
-Windows x64 软件源，基于 [Scoop BucketTemplate](https://github.com/ScoopInstaller/BucketTemplate)。
+**简体中文** · [English](README.en.md)
 
-~~~powershell
+[![Update manifests](https://github.com/Lazy-Xi/scoop-bucket/actions/workflows/update.yml/badge.svg?branch=main)](https://github.com/Lazy-Xi/scoop-bucket/actions/workflows/update.yml)
+[![Scoop](https://img.shields.io/badge/Scoop-lazyxi-16825D)](https://scoop.sh/)
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)
+[![License](https://img.shields.io/badge/License-Unlicense-64748B)](LICENSE)
+
+LazyXi 自用的 [Scoop](https://scoop.sh/) 软件源，收录常用的 Windows x64 工具和应用。
+
+GitHub Actions 在**每小时整点和半点**检查上游新版本，每天计划检查 48 次。
+
+## 快速开始
+
+首次使用时添加软件源，再按表中的名称安装软件。下面以 `picotool` 为例。
+
+```powershell
 scoop bucket add lazyxi https://github.com/Lazy-Xi/scoop-bucket
 scoop install lazyxi/picotool
+```
+
+同步本地软件源并查看可用更新。
+
+```powershell
 scoop update
 scoop status
-~~~
+```
 
-提供 picotool、espflash、cargo-espflash、esp-generate、espup、cargo-generate 和 HiveCast。
-已有同名工具时，请先确认安装来源，避免命令冲突。
+## 可安装软件
 
-## 维护
+点击名称查看安装清单。SHA-256 对应上游发布的 Windows x64 安装包。
 
-GitHub Actions 每小时整点和半点定时检查，每天计划运行 48 次，也可手动运行 Update manifests。
-bin/update.ps1 通过 GitHub CLI 查询最新稳定版，下载新包并核对 SHA-256 和程序路径。
-同版本摘要变化时停止更新，需维护者核查。新增软件时修改脚本中的仓库映射和匹配规则。
-本地维护请在仓库根目录使用 PowerShell 7 和已登录的 gh 运行 ./bin/update.ps1。
+<!-- packages:start -->
+| 名称 | 版本 | 哈希（SHA-256） |
+| --- | --- | --- |
+| [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
+| [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
+| [`esp-generate`](bucket/esp-generate.json) | `2.0.0` | `be622038e461646ff3d7aa8bcb6d8bd91f7a86c79a2d32e328f37f52aecc769d` |
+| [`espflash`](bucket/espflash.json) | `4.7.0` | `2b10333e4f4f1a26024259b0cc1942ba17f27b3c530621c6111f4c10ac70213e` |
+| [`espup`](bucket/espup.json) | `0.19.0` | `b6ffcdd229181417ac40fede4eb7cb4f1f1fb2df327d25720fa1b4942390d038` |
+| [`hivecast`](bucket/hivecast.json) | `2.0.1` | `c8320953cc32d09e4c2bc5bfdf4a404a91ab9ed2780c4b2dafd794f6fe471954` |
+| [`picotool`](bucket/picotool.json) | `2.3.1-0` | `68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b` |
+<!-- packages:end -->
 
-仓库许可仅适用于清单及脚本。软件由上游分发，许可见各项目。
+[仓库许可](LICENSE)适用于清单和脚本。各软件遵循上游项目的许可。

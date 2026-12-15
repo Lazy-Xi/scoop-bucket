@@ -11,18 +11,35 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify releases and update manifests
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./bin/update.ps1
       - name: Publish changes
-        shell: bash
+        shell: pwsh
         run: |
-          git add bucket/*.json
-          if git diff --cached --quiet; then exit 0; fi
+          git add bucket/*.json README.md README.en.md
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(git diff --cached --name-only)) { exit 0 }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'build: 更新 Scoop 软件清单' -m '同步上游稳定版本，校验 Windows 安装包摘要和可执行文件路径。'
+          $changes = @(foreach ($path in git diff --cached --name-only -- 'bucket/*.json') {
+              $name = [IO.Path]::GetFileNameWithoutExtension($path)
+              $new = (Get-Content $path -Raw | ConvertFrom-Json).version
+              if (git ls-tree --name-only HEAD -- $path) {
+                  $old = (git show "HEAD:$path" | Out-String | ConvertFrom-Json).version
+                  if ($old -eq $new) { "更新 $name $new 的安装清单" }
+                  else { "${name}: $old → $new" }
+              } else { "新增 $name $new" }
+          })
+          if (!$changes.Count) { $message = '同步中英文 README 软件列表' }
+          elseif ($changes.Count -eq 1) { $message = $changes[0] }
+          else {
+              $items = $changes | ForEach-Object { "- $_" }
+              $message = "更新 $($changes.Count) 个软件包`n`n$($items -join "`n")"
+          }
+          git commit -m "$message"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           git push origin HEAD:main
