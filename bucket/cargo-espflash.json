@@ -1,0 +1,12 @@
+{
+  "version": "4.7.0",
+  "homepage": "https://github.com/esp-rs/espflash",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/esp-rs/espflash/releases/download/v4.7.0/cargo-espflash-x86_64-pc-windows-msvc.zip",
+      "hash": "1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0"
+    }
+  },
+  "bin": "cargo-espflash.exe"
+}

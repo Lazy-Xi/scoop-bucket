@@ -1,0 +1,12 @@
+{
+  "version": "2.3.1-0",
+  "homepage": "https://github.com/raspberrypi/picotool",
+  "license": "BSD-3-Clause",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/picotool-2.3.1-x64-win.zip",
+      "hash": "68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b"
+    }
+  },
+  "bin": "picotool/picotool.exe"
+}

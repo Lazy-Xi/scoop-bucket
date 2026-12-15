@@ -1,0 +1,12 @@
+{
+  "version": "0.26.1",
+  "homepage": "https://github.com/cargo-generate/cargo-generate",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-x86_64-pc-windows-msvc.tar.gz",
+      "hash": "a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166"
+    }
+  },
+  "bin": "cargo-generate.exe"
+}

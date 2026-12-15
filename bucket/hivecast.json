@@ -1,0 +1,17 @@
+{
+  "version": "2.0.1",
+  "homepage": "https://github.com/Lazy-Xi/HiveCast",
+  "license": "Unknown",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Lazy-Xi/HiveCast/releases/download/v2.0.1/HiveCast-v2.0.1%2B4-Windows-x64.zip",
+      "hash": "c8320953cc32d09e4c2bc5bfdf4a404a91ab9ed2780c4b2dafd794f6fe471954"
+    }
+  },
+  "shortcuts": [
+    [
+      "hivecast.exe",
+      "HiveCast"
+    ]
+  ]
+}
