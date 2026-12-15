@@ -1,3 +1,4 @@
+param([switch]$EimOnly)
 $ErrorActionPreference = 'Stop'
 $apps = @{
     'espflash' = 'esp-rs/espflash'
@@ -8,7 +9,22 @@ $apps = @{
     'picotool' = 'raspberrypi/pico-sdk-tools'
     'hivecast' = 'Lazy-Xi/HiveCast'
     'srun' = 'zu1k/srun'
+    'eim' = 'espressif/idf-im-ui'
 }
+function Set-EimHooks($manifest) {
+    $manifest.env_add_path = '.'
+    $manifest.bin = ,@('eim-active.exe', 'eim', '--esp-idf-json-path "$persist_dir\tools"')
+    $manifest.pre_install = 'Copy-Item -LiteralPath "$dir\eim-cli.exe" -Destination "$dir\eim-active.exe" -Force'
+    $manifest.post_install = @(
+        '$repair = Join-Path $scoopdir "buckets\$bucket\bin\repair-eim.ps1"'
+        '$shell = Join-Path $env:ProgramFiles "PowerShell\7\pwsh.exe"'
+        'if ((Test-Path -LiteralPath $repair) -and (Test-Path -LiteralPath $shell) -and (Test-Path "$persist_dir\tools\eim_idf.json")) {'
+        '    & $shell -NoLogo -NoProfile -File $repair -AppDir $dir -DataDir $persist_dir -Release $version'
+        '    if ($LASTEXITCODE) { Write-Warning "Local EIM fix not applied. Using the upstream CLI." }'
+        '}'
+    )
+}
+if ($EimOnly) { $apps = @{ eim = $apps.eim } }
 $cache = @{}
 foreach ($name in $apps.Keys) {
     $repo = $apps[$name]
@@ -23,6 +39,7 @@ foreach ($name in $apps.Keys) {
     $base = $Matches[1]
     $version = $tag.Substring($prefix.Length)
     $pattern = switch ($name) {
+        'eim' { 'eim-cli-windows-x64.exe' }
         'srun' { "srun-$version.x86_64-pc-windows-msvc.zip" }
         'picotool' { "picotool-$base-x64-win.zip" }
         'hivecast' { "HiveCast-$tag+*-Windows-x64.zip" }
@@ -39,6 +56,11 @@ foreach ($name in $apps.Keys) {
         $old = Get-Content $path -Raw | ConvertFrom-Json
         if ($old.version -eq $version) {
             if ("sha256:$($old.architecture.'64bit'.hash)" -ne $asset.digest) { throw "Changed release for $name" }
+            if ($name -eq 'eim') {
+                $current = Get-Content $path -Raw | ConvertFrom-Json -AsHashtable
+                Set-EimHooks $current
+                $current | ConvertTo-Json -Depth 6 | Set-Content $path -Encoding utf8NoBOM
+            }
             Write-Host "$name $version verified"
             continue
         }
@@ -49,10 +71,15 @@ foreach ($name in $apps.Keys) {
         Invoke-WebRequest $url -OutFile $file
         $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
         if ("sha256:$hash" -ne $asset.digest) { throw "Digest mismatch for $name" }
-        $entries = @(tar -tf $file | Where-Object { $_ -match "(^|/)$name\.exe$" })
-        if ($LASTEXITCODE -or $entries.Count -ne 1) { throw "Check archive layout for $name" }
-        $exe = $entries[0] -replace '^\./',''
-        if ($exe -notmatch '^[a-zA-Z0-9_./+-]+$' -or $exe.Contains('..') -or $exe.StartsWith('/')) { throw $exe }
+        if ($name -eq 'eim') {
+            $url += '#/eim-cli.exe'
+            $exe = 'eim-cli.exe'
+        } else {
+            $entries = @(tar -tf $file | Where-Object { $_ -match "(^|/)$name\.exe$" })
+            if ($LASTEXITCODE -or $entries.Count -ne 1) { throw "Check archive layout for $name" }
+            $exe = $entries[0] -replace '^\./',''
+            if ($exe -notmatch '^[a-zA-Z0-9_./+-]+$' -or $exe.Contains('..') -or $exe.StartsWith('/')) { throw $exe }
+        }
         Write-Host "$name $version $exe"
         $manifest = [ordered]@{
             version = $version
@@ -66,6 +93,10 @@ foreach ($name in $apps.Keys) {
             architecture = @{ '64bit' = [ordered]@{ url = $url; hash = $hash } }
         }
         if ($name -eq 'hivecast') { $manifest.shortcuts = ,@($exe, 'HiveCast') }
+        elseif ($name -eq 'eim') {
+            # EIM adds its directory to PATH. Keep the binary distinct from the configured shim.
+            Set-EimHooks $manifest
+        }
         else { $manifest.bin = $exe }
         $manifest | ConvertTo-Json -Depth 6 | Set-Content $path -Encoding utf8NoBOM
     } finally {

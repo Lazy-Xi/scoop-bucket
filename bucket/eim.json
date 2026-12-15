@@ -1,0 +1,28 @@
+{
+  "version": "0.23.4",
+  "homepage": "https://github.com/espressif/idf-im-ui",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/espressif/idf-im-ui/releases/download/v0.23.4/eim-cli-windows-x64.exe#/eim-cli.exe",
+      "hash": "9e64ca9903ff0480cc3a6a121e001012f063e42025c9d02de489a5f6b0a7f65c"
+    }
+  },
+  "env_add_path": ".",
+  "bin": [
+    [
+      "eim-active.exe",
+      "eim",
+      "--esp-idf-json-path \"$persist_dir\\tools\""
+    ]
+  ],
+  "pre_install": "Copy-Item -LiteralPath \"$dir\\eim-cli.exe\" -Destination \"$dir\\eim-active.exe\" -Force",
+  "post_install": [
+    "$repair = Join-Path $scoopdir \"buckets\\$bucket\\bin\\repair-eim.ps1\"",
+    "$shell = Join-Path $env:ProgramFiles \"PowerShell\\7\\pwsh.exe\"",
+    "if ((Test-Path -LiteralPath $repair) -and (Test-Path -LiteralPath $shell) -and (Test-Path \"$persist_dir\\tools\\eim_idf.json\")) {",
+    "    & $shell -NoLogo -NoProfile -File $repair -AppDir $dir -DataDir $persist_dir -Release $version",
+    "    if ($LASTEXITCODE) { Write-Warning \"Local EIM fix not applied. Using the upstream CLI.\" }",
+    "}"
+  ]
+}
