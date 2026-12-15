@@ -7,6 +7,7 @@ $apps = @{
     'cargo-generate' = 'cargo-generate/cargo-generate'
     'picotool' = 'raspberrypi/pico-sdk-tools'
     'hivecast' = 'Lazy-Xi/HiveCast'
+    'srun' = 'zu1k/srun'
 }
 $cache = @{}
 foreach ($name in $apps.Keys) {
@@ -17,10 +18,12 @@ foreach ($name in $apps.Keys) {
     }
     $release = $cache[$repo]
     $tag = $release.tag_name
-    if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-\d+)?$') { throw "Unexpected tag $tag" }
+    $prefix = if ($name -eq 'srun') { '' } else { 'v' }
+    if ($tag -notmatch ('^' + $prefix + '(\d+\.\d+\.\d+)(-\d+)?$')) { throw "Unexpected tag $tag" }
     $base = $Matches[1]
-    $version = $tag.Substring(1)
+    $version = $tag.Substring($prefix.Length)
     $pattern = switch ($name) {
+        'srun' { "srun-$version.x86_64-pc-windows-msvc.zip" }
         'picotool' { "picotool-$base-x64-win.zip" }
         'hivecast' { "HiveCast-$tag+*-Windows-x64.zip" }
         'cargo-generate' { "$name-$tag-x86_64-pc-windows-msvc.tar.gz" }
@@ -57,6 +60,7 @@ foreach ($name in $apps.Keys) {
             license = switch ($name) {
                 'picotool' { 'BSD-3-Clause' }
                 'hivecast' { 'Unknown' }
+                'srun' { 'GPL-3.0' }
                 default { 'Apache-2.0' }
             }
             architecture = @{ '64bit' = [ordered]@{ url = $url; hash = $hash } }

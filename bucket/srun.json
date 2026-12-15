@@ -1,0 +1,12 @@
+{
+  "version": "0.6.2",
+  "homepage": "https://github.com/zu1k/srun",
+  "license": "GPL-3.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/zu1k/srun/releases/download/0.6.2/srun-0.6.2.x86_64-pc-windows-msvc.zip",
+      "hash": "da3ce5855e18cada4f6a8cdb64b519e1bfa95f481d2316f5afd194282ae4760c"
+    }
+  },
+  "bin": "srun.exe"
+}
