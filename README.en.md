@@ -40,7 +40,7 @@ Select a name to view its manifest. Each SHA-256 digest identifies the upstream 
 | [`esp-generate`](bucket/esp-generate.json) | `2.0.0` | `be622038e461646ff3d7aa8bcb6d8bd91f7a86c79a2d32e328f37f52aecc769d` |
 | [`espflash`](bucket/espflash.json) | `4.7.0` | `2b10333e4f4f1a26024259b0cc1942ba17f27b3c530621c6111f4c10ac70213e` |
 | [`espup`](bucket/espup.json) | `0.19.0` | `b6ffcdd229181417ac40fede4eb7cb4f1f1fb2df327d25720fa1b4942390d038` |
-| [`hivecast`](bucket/hivecast.json) | `3.0.0` | `f0e16c88508324a8eb4014a103e785d8e85aa44f50aa96e1c9bc94bc631e7042` |
+| [`hivecast`](bucket/hivecast.json) | `3.1.0` | `116aff82c3ac2528f3343c88fb6ee05d6e7d80d4c93bfa93174d0a2e5bc85d62` |
 | [`picotool`](bucket/picotool.json) | `2.3.1-0` | `68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b` |
 | [`srun`](bucket/srun.json) | `0.6.2` | `da3ce5855e18cada4f6a8cdb64b519e1bfa95f481d2316f5afd194282ae4760c` |
 <!-- packages:end -->

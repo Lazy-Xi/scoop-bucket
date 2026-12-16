@@ -1,11 +1,11 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "homepage": "https://github.com/Lazy-Xi/HiveCast",
   "license": "Unknown",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Lazy-Xi/HiveCast/releases/download/v3.0.0/HiveCast-v3.0.0%2B5-Windows-x64.zip",
-      "hash": "f0e16c88508324a8eb4014a103e785d8e85aa44f50aa96e1c9bc94bc631e7042"
+      "url": "https://github.com/Lazy-Xi/HiveCast/releases/download/v3.1.0/HiveCast-v3.1.0%2B6-Windows-x64.zip",
+      "hash": "116aff82c3ac2528f3343c88fb6ee05d6e7d80d4c93bfa93174d0a2e5bc85d62"
     }
   },
   "shortcuts": [
