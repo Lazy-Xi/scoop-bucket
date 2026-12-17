@@ -25,5 +25,7 @@
       "    }",
       "}"
     ]
-  }
+  },
+  "post_install": "shim \"$env:ProgramFiles\\Argus\\argus.exe\" $global argus",
+  "pre_uninstall": "rm_shim argus (shimdir $global) argus"
 }
