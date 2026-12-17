@@ -20,6 +20,8 @@ scoop bucket add lazyxi https://github.com/Lazy-Xi/scoop-bucket
 scoop install lazyxi/picotool
 ```
 
+Argus 使用官方 x64 免安装版，提供 `argus` 命令和开始菜单快捷方式。旧安装版用户请先退出 Argus，运行 `scoop uninstall argus`，再运行 `scoop install lazyxi/argus`。两个版本共用 AppData 中的设置和历史记录。
+
 同步本地软件源并查看可用更新。
 
 ```powershell
@@ -34,7 +36,7 @@ scoop status
 <!-- packages:start -->
 | 名称 | 版本 | 哈希（SHA-256） |
 | --- | --- | --- |
-| [`argus`](bucket/argus.json) | `0.8.0` | `3ef13de9a3832f3ce8faa6bbb064911196f18e4cdcc783640730914ed4cb6689` |
+| [`argus`](bucket/argus.json) | `0.8.0` | `cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b` |
 | [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
 | [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
 | [`eim`](bucket/eim.json) | `0.23.4` | `9e64ca9903ff0480cc3a6a121e001012f063e42025c9d02de489a5f6b0a7f65c` |

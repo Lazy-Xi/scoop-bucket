@@ -4,28 +4,15 @@
   "license": "AGPL-3.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64-setup.exe",
-      "hash": "3ef13de9a3832f3ce8faa6bbb064911196f18e4cdcc783640730914ed4cb6689"
+      "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/Argus.exe",
+      "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
     }
   },
-  "installer": {
-    "script": [
-      "$setup = Join-Path $dir \"Argus_${version}_x64-setup.exe\"",
-      "$proc = Start-Process -FilePath $setup -ArgumentList '/S' -Verb RunAs -Wait -PassThru",
-      "if ($proc.ExitCode -or !(Test-Path \"$env:ProgramFiles\\Argus\\Argus.exe\")) { throw 'Argus setup failed' }"
+  "bin": "Argus.exe",
+  "shortcuts": [
+    [
+      "Argus.exe",
+      "Argus"
     ]
-  },
-  "uninstaller": {
-    "script": [
-      "if (!$cmd -or $cmd -ne 'update') {",
-      "    $exe = \"$env:ProgramFiles\\Argus\\uninstall.exe\"",
-      "    if (Test-Path $exe) {",
-      "        $proc = Start-Process -FilePath $exe -ArgumentList '/S' -Verb RunAs -Wait -PassThru",
-      "        if ($proc.ExitCode) { throw 'Argus uninstall failed' }",
-      "    }",
-      "}"
-    ]
-  },
-  "post_install": "shim \"$env:ProgramFiles\\Argus\\argus.exe\" $global argus",
-  "pre_uninstall": "rm_shim argus (shimdir $global) argus"
+  ]
 }

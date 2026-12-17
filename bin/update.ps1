@@ -43,7 +43,7 @@ foreach ($name in $apps.Keys) {
         'eim' { 'eim-cli-windows-x64.exe' }
         'srun' { "srun-$version.x86_64-pc-windows-msvc.zip" }
         'picotool' { "picotool-$base-x64-win.zip" }
-        'argus' { "Argus_${version}_x64-setup.exe" }
+        'argus' { "Argus_${version}_x64.exe" }
         'hivecast' { "HiveCast-$tag+*-Windows-x64.zip" }
         'cargo-generate' { "$name-$tag-x86_64-pc-windows-msvc.tar.gz" }
         default { "$name-x86_64-pc-windows-msvc.zip" }
@@ -76,7 +76,7 @@ foreach ($name in $apps.Keys) {
         if ($name -eq 'argus') {
             $manifest = Get-Content $path -Raw | ConvertFrom-Json
             $manifest.version = $version
-            $manifest.architecture.'64bit'.url = $url
+            $manifest.architecture.'64bit'.url = $url + '#/Argus.exe'
             $manifest.architecture.'64bit'.hash = $hash
             $manifest | ConvertTo-Json -Depth 6 | Set-Content $path -Encoding utf8NoBOM
             continue
