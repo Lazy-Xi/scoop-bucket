@@ -36,7 +36,7 @@ Select a name to view its manifest. Each SHA-256 digest identifies the upstream 
 <!-- packages:start -->
 | Name | Version | Hash (SHA-256) |
 | --- | --- | --- |
-| [`argus`](bucket/argus.json) | `0.9.0` | `65a94ac27f35051c5f81bb4a95917b99935d23b8edb0b887614996208faa6ff9` |
+| [`argus`](bucket/argus.json) | `0.9.1` | `5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541` |
 | [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
 | [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
 | [`eim`](bucket/eim.json) | `0.23.4` | `9e64ca9903ff0480cc3a6a121e001012f063e42025c9d02de489a5f6b0a7f65c` |
