@@ -7,6 +7,7 @@ $apps = @{
     'espup' = 'esp-rs/espup'
     'cargo-generate' = 'cargo-generate/cargo-generate'
     'picotool' = 'raspberrypi/pico-sdk-tools'
+    'argus' = 'Ray-lea/Argus'
     'hivecast' = 'Lazy-Xi/HiveCast'
     'srun' = 'zu1k/srun'
     'eim' = 'espressif/idf-im-ui'
@@ -42,6 +43,7 @@ foreach ($name in $apps.Keys) {
         'eim' { 'eim-cli-windows-x64.exe' }
         'srun' { "srun-$version.x86_64-pc-windows-msvc.zip" }
         'picotool' { "picotool-$base-x64-win.zip" }
+        'argus' { "Argus_${version}_x64-setup.exe" }
         'hivecast' { "HiveCast-$tag+*-Windows-x64.zip" }
         'cargo-generate' { "$name-$tag-x86_64-pc-windows-msvc.tar.gz" }
         default { "$name-x86_64-pc-windows-msvc.zip" }
@@ -71,6 +73,14 @@ foreach ($name in $apps.Keys) {
         Invoke-WebRequest $url -OutFile $file
         $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
         if ("sha256:$hash" -ne $asset.digest) { throw "Digest mismatch for $name" }
+        if ($name -eq 'argus') {
+            $manifest = Get-Content $path -Raw | ConvertFrom-Json
+            $manifest.version = $version
+            $manifest.architecture.'64bit'.url = $url
+            $manifest.architecture.'64bit'.hash = $hash
+            $manifest | ConvertTo-Json -Depth 6 | Set-Content $path -Encoding utf8NoBOM
+            continue
+        }
         if ($name -eq 'eim') {
             $url += '#/eim-cli.exe'
             $exe = 'eim-cli.exe'
