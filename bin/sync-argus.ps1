@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$Exe,
-    [Parameter(Mandatory)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$Hash
+    [Parameter(Mandatory)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$Hash,
+    [switch]$Elevated
 )
 
 $ErrorActionPreference = 'Stop'
@@ -11,9 +12,10 @@ $admin = (Test-Path -LiteralPath "$programs\Argus Privileged\runtime\dev.argus.t
 if (!$service -and !$admin) { return }
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-if (![Security.Principal.WindowsPrincipal]::new($identity).IsInRole('Administrator')) {
+if (![Security.Principal.WindowsPrincipal]::new($identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    if ($Elevated) { throw "Administrator rights required." }
     $shell = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
-    $arguments = '-NoProfile -NonInteractive -File "{0}" -Exe "{1}" -Hash {2}' -f $PSCommandPath, $Exe, $Hash
+    $arguments = '-NoProfile -NonInteractive -File "{0}" -Exe "{1}" -Hash {2} -Elevated' -f $PSCommandPath, $Exe, $Hash
     $child = Start-Process "$PSHOME\$shell" -WindowStyle Hidden -Verb RunAs -ArgumentList $arguments -PassThru
     $child.WaitForExit()
     if ($child.ExitCode) { throw "Argus maintenance failed ($($child.ExitCode))." }
