@@ -1,4 +1,4 @@
-param([switch]$EimOnly)
+param([switch]$EimOnly, [switch]$NanoOnly)
 $ErrorActionPreference = 'Stop'
 $apps = @{
     'espflash' = 'esp-rs/espflash'
@@ -6,6 +6,7 @@ $apps = @{
     'esp-generate' = 'esp-rs/esp-generate'
     'espup' = 'esp-rs/espup'
     'cargo-generate' = 'cargo-generate/cargo-generate'
+    'nano' = 'chawyehsu/nano-for-windows'
     'picotool' = 'raspberrypi/pico-sdk-tools'
     'argus' = 'Ray-lea/Argus'
     'hivecast' = 'Lazy-Xi/HiveCast'
@@ -25,7 +26,9 @@ function Set-EimHooks($manifest) {
         '}'
     )
 }
+if ($EimOnly -and $NanoOnly) { throw "Select only one app" }
 if ($EimOnly) { $apps = @{ eim = $apps.eim } }
+if ($NanoOnly) { $apps = @{ nano = $apps.nano } }
 $cache = @{}
 foreach ($name in $apps.Keys) {
     $repo = $apps[$name]
@@ -36,12 +39,14 @@ foreach ($name in $apps.Keys) {
     $release = $cache[$repo]
     $tag = $release.tag_name
     $prefix = if ($name -eq 'srun') { '' } else { 'v' }
-    if ($tag -notmatch ('^' + $prefix + '(\d+\.\d+\.\d+)(-\d+)?$')) { throw "Unexpected tag $tag" }
+    $format = if ($name -eq 'nano') { '(\d+\.\d+)' } else { '(\d+\.\d+\.\d+)' }
+    if ($tag -notmatch ('^' + $prefix + $format + '(-\d+)?$')) { throw "Unexpected tag $tag" }
     $base = $Matches[1]
     $version = $tag.Substring($prefix.Length)
     $pattern = switch ($name) {
         'eim' { 'eim-cli-windows-x64.exe' }
         'srun' { "srun-$version.x86_64-pc-windows-msvc.zip" }
+        'nano' { "nano-$version-win-64.zip" }
         'picotool' { "picotool-$base-x64-win.zip" }
         'argus' { "Argus_${version}_x64.exe" }
         'hivecast' { "HiveCast-$tag+*-Windows-x64.zip" }
@@ -95,6 +100,7 @@ foreach ($name in $apps.Keys) {
             version = $version
             homepage = if ($name -eq 'picotool') { 'https://github.com/raspberrypi/picotool' } else { "https://github.com/$repo" }
             license = switch ($name) {
+                'nano' { 'GPL-3.0-or-later' }
                 'picotool' { 'BSD-3-Clause' }
                 'hivecast' { 'Unknown' }
                 'srun' { 'GPL-3.0' }
