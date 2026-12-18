@@ -33,7 +33,7 @@ scoop status
 
 ## Available packages
 
-Select a name to view its manifest. Each SHA-256 digest identifies the upstream Windows x64 download.
+Select a name to view its manifest. SHA-256 digests follow the download order in each manifest. Pico SDK 2.2.0 includes its pinned TinyUSB revision and sets PICO_SDK_PATH. Other optional submodules are omitted.
 
 <!-- packages:start -->
 | Name | Version | Hash (SHA-256) |
@@ -46,6 +46,7 @@ Select a name to view its manifest. Each SHA-256 digest identifies the upstream 
 | [`espflash`](bucket/espflash.json) | `4.7.0` | `2b10333e4f4f1a26024259b0cc1942ba17f27b3c530621c6111f4c10ac70213e` |
 | [`espup`](bucket/espup.json) | `0.19.0` | `b6ffcdd229181417ac40fede4eb7cb4f1f1fb2df327d25720fa1b4942390d038` |
 | [`hivecast`](bucket/hivecast.json) | `3.1.0` | `116aff82c3ac2528f3343c88fb6ee05d6e7d80d4c93bfa93174d0a2e5bc85d62` |
+| [`pico-sdk`](bucket/pico-sdk.json) | `2.2.0` | `848afc05f3af55e475a083f2d0533ac3c845341eb4ea6a35acf77a0897be3f3c`<br>`3011c90c128988012b553e5d2f0a90bc0b64046591c964bc1f9f6659edcd7e4b` |
 | [`picotool`](bucket/picotool.json) | `2.3.1-0` | `68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b` |
 | [`srun`](bucket/srun.json) | `0.6.2` | `da3ce5855e18cada4f6a8cdb64b519e1bfa95f481d2316f5afd194282ae4760c` |
 <!-- packages:end -->

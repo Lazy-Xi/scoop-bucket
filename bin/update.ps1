@@ -117,8 +117,12 @@ foreach ($name in $apps.Keys) {
 # Refresh both package tables from the same manifests.
 $rows = foreach ($item in Get-ChildItem bucket/*.json | Sort-Object Name) {
     $pkg = Get-Content $item.FullName -Raw | ConvertFrom-Json
-    $sha = $pkg.architecture.'64bit'.hash
-    if ($sha -notmatch '^[0-9a-f]{64}$') { throw "Invalid SHA-256 for $item" }
+    $assets = $pkg.architecture.'64bit'
+    $hashes = @($assets.hash)
+    if (!$hashes.Count -or $hashes.Count -ne @($assets.url).Count -or ($hashes -cnotmatch '^[0-9a-f]{64}$')) {
+        throw "Invalid SHA-256 for $item"
+    }
+    $sha = $hashes -join '`<br>`'
     '| [`{0}`](bucket/{0}.json) | `{1}` | `{2}` |' -f $item.BaseName, $pkg.version, $sha
 }
 foreach ($doc in 'README.md','README.en.md') {

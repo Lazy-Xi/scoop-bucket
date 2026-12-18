@@ -1,0 +1,29 @@
+{
+  "version": "2.2.0",
+  "description": "Raspberry Pi Pico C/C++ SDK with the matching TinyUSB submodule",
+  "homepage": "https://github.com/raspberrypi/pico-sdk",
+  "license": "BSD-3-Clause AND MIT",
+  "architecture": {
+    "64bit": {
+      "url": [
+        "https://github.com/raspberrypi/pico-sdk/archive/refs/tags/2.2.0.zip",
+        "https://github.com/hathach/tinyusb/archive/86ad6e56c1700e85f1c5678607a762cfe3aa2f47.zip#/tinyusb.zip_"
+      ],
+      "hash": [
+        "848afc05f3af55e475a083f2d0533ac3c845341eb4ea6a35acf77a0897be3f3c",
+        "3011c90c128988012b553e5d2f0a90bc0b64046591c964bc1f9f6659edcd7e4b"
+      ],
+      "extract_dir": "pico-sdk-2.2.0"
+    }
+  },
+  "env_set": {
+    "PICO_SDK_PATH": "$dir"
+  },
+  "pre_install": [
+    "$usb = Join-Path $dir \"lib\\tinyusb\"",
+    "New-Item -ItemType Directory -Force -Path $usb | Out-Null",
+    "tar.exe -xf \"$dir\\tinyusb.zip_\" -C $usb --strip-components 1 --exclude \"*/docs/*\"",
+    "if ($LASTEXITCODE -or !(Test-Path \"$usb\\src\\tusb.h\")) { throw \"TinyUSB extraction failed\" }",
+    "Remove-Item -LiteralPath \"$dir\\tinyusb.zip_\""
+  ]
+}
