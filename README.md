@@ -22,6 +22,8 @@ scoop install lazyxi/picotool
 
 Argus 使用官方 x64 免安装版，提供 `argus` 命令和开始菜单快捷方式。旧安装版用户请先退出 Argus，运行 `scoop uninstall argus`，再运行 `scoop install lazyxi/argus`。两个版本共用 AppData 中的设置和历史记录。
 
+安装或更新时，若已启用管理员副本或特权服务，Scoop 会请求管理员权限，关闭旧副本并同步更新。已启用的任务管理器替换也会随服务更新。取消授权后可用 `scoop update argus --force` 重试。
+
 同步本地软件源并查看可用更新。
 
 ```powershell

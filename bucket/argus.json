@@ -14,5 +14,12 @@
       "Argus.exe",
       "Argus"
     ]
+  ],
+  "post_install": [
+    "try {",
+    "    & \"$scoopdir\\buckets\\$bucket\\bin\\sync-argus.ps1\" -Exe \"$dir\\Argus.exe\" -Hash $manifest.architecture.'64bit'.hash",
+    "} catch {",
+    "    Write-Warning \"Argus privileged components may be outdated. Retry with scoop update argus --force. $_\"",
+    "}"
   ]
 }

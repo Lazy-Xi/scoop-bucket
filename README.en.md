@@ -22,6 +22,8 @@ scoop install lazyxi/picotool
 
 Argus uses the portable x64 release and includes the `argus` command and a Start menu shortcut. To migrate from the installer edition, exit Argus, run `scoop uninstall argus`, then run `scoop install lazyxi/argus`. Both editions share settings and history in AppData.
 
+If administrator copies or the privileged service exist, installation and updates request elevation to close old copies and refresh those components. The service also updates an enabled Task Manager replacement. If you decline, retry with `scoop update argus --force`.
+
 Refresh the local bucket and check for available updates.
 
 ```powershell
