@@ -38,7 +38,7 @@ scoop status
 <!-- packages:start -->
 | 名称 | 版本 | 哈希（SHA-256） |
 | --- | --- | --- |
-| [`argus`](bucket/argus.json) | `0.9.1` | `5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541` |
+| [`argus`](bucket/argus.json) | `0.9.2` | `839be7cef06f5ce3321eb036329ff177396bd10995528fd63c2571c21d61eb1f` |
 | [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
 | [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
 | [`eim`](bucket/eim.json) | `0.23.4` | `9e64ca9903ff0480cc3a6a121e001012f063e42025c9d02de489a5f6b0a7f65c` |
