@@ -42,7 +42,7 @@ scoop status
 | [`cargo-espflash`](bucket/cargo-espflash.json) | `4.7.0` | `1c299f16ceec76c2934895cc52bc71b93a5c8d60d525357300626707448bc7c0` |
 | [`cargo-generate`](bucket/cargo-generate.json) | `0.26.1` | `a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166` |
 | [`eim`](bucket/eim.json) | `0.23.4` | `9e64ca9903ff0480cc3a6a121e001012f063e42025c9d02de489a5f6b0a7f65c` |
-| [`esp-generate`](bucket/esp-generate.json) | `2.0.0` | `be622038e461646ff3d7aa8bcb6d8bd91f7a86c79a2d32e328f37f52aecc769d` |
+| [`esp-generate`](bucket/esp-generate.json) | `2.1.0` | `2823fa7e45842ebc884c51aa539a437b0b1239a6f590a0fff02cde55367a4541` |
 | [`espflash`](bucket/espflash.json) | `4.7.0` | `2b10333e4f4f1a26024259b0cc1942ba17f27b3c530621c6111f4c10ac70213e` |
 | [`espup`](bucket/espup.json) | `0.19.0` | `b6ffcdd229181417ac40fede4eb7cb4f1f1fb2df327d25720fa1b4942390d038` |
 | [`hivecast`](bucket/hivecast.json) | `3.1.0` | `116aff82c3ac2528f3343c88fb6ee05d6e7d80d4c93bfa93174d0a2e5bc85d62` |

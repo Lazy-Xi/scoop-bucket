@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "homepage": "https://github.com/esp-rs/esp-generate",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/esp-rs/esp-generate/releases/download/v2.0.0/esp-generate-x86_64-pc-windows-msvc.zip",
-      "hash": "be622038e461646ff3d7aa8bcb6d8bd91f7a86c79a2d32e328f37f52aecc769d"
+      "url": "https://github.com/esp-rs/esp-generate/releases/download/v2.1.0/esp-generate-x86_64-pc-windows-msvc.zip",
+      "hash": "2823fa7e45842ebc884c51aa539a437b0b1239a6f590a0fff02cde55367a4541"
     }
   },
   "bin": "esp-generate.exe"
